@@ -57,6 +57,21 @@ The `form.fields` variable will give you access to each field for the current fo
 {% endform %}
 ```
 
+## Spam protection
+
+Add the [`captcha`](/canvas/functions/captcha) function inside the `form` tag to render the widget for the captcha provider set in your site settings. You can also add [`honeypot_field`](/canvas/functions/captcha#honeypot_field) to catch simple bots:
+
+```canvas
+{% form 'contact' %}
+  <!-- form content -->
+
+  {{ honeypot_field() }}
+  {{ captcha() }}
+
+  <button type="submit">Submit</button>
+{% endform %}
+```
+
 ## Custom HTML attributes
 
 The `form` tag also provides the ability to define custom HTML attributes for the HTML `<form>` element:

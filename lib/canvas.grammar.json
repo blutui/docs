@@ -863,7 +863,7 @@
       "match": "(?<=is\\s)(defined|empty|even|iterable|odd)"
     },
     "canvas-functions-warg": {
-      "begin": "(?<=[(,:\\[{\\s])(agent|asset|attribute|block|constant|cycle|date|divisible by|dump|include|max|min|parent|random|range|recaptcha|same as|source|template_from_string)(\\()",
+      "begin": "(?<=[(,:\\[{\\s])(agent|asset|attribute|block|captcha|constant|cycle|date|divisible by|dump|include|max|min|parent|random|range|recaptcha|same as|source|template_from_string)(\\()",
       "beginCaptures": {
         "1": {
           "name": "support.function.canvas"

@@ -49,4 +49,6 @@ The escaped HTML content injected at the end of the `body` tag of the template.
 
 ## forms_recaptcha_key
 
-This can be used to configure a custom implementation of Google reCAPTCHA.
+The public site key for the captcha provider chosen under **Settings** > **Forms**. Despite its name, this holds the site key for whichever provider is selected, not only Google reCAPTCHA.
+
+You don't need it to add a captcha to a form, because the [`captcha`](/canvas/functions/captcha) function reads it for you. Use it only for a custom captcha integration.

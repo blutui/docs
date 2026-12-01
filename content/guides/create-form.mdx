@@ -149,6 +149,8 @@ This will setup the form and import the `components/form.canvas` file we created
 
 You can directly reference individual form fields using `{{ ui.field(form.fields.name) }}` or `{{ ui.field(form.fields['name']) }}`. Lastly add a form submission button at the end.
 
+To protect the form from spam, add [`{{ captcha() }}`](/canvas/functions/captcha) just above the submit button. See [How do I add a captcha to a form?](/guides/add-captcha-to-a-form).
+
 </Step>
 
 <Step>

@@ -1,0 +1,103 @@
+---
+title: 'captcha'
+description: 'The captcha function renders the spam protection widget for the captcha provider set in your site settings.'
+---
+
+The `captcha` function renders the widget for the captcha provider chosen under **Settings** > **Forms** in the dashboard. Place it inside a [`form`](/canvas/tags/form) tag, usually just above the submit button:
+
+```canvas
+{% form 'contact' %}
+  <!-- form fields -->
+
+  {{ captcha() }}
+
+  <button type="submit">Submit</button>
+{% endform %}
+```
+
+Your template stays the same whichever provider you use. Switching providers in the dashboard changes the widget `captcha()` renders and the check run on submission. You don't need to edit any code.
+
+## Supported providers
+
+| Provider             | Widget                                                          |
+| -------------------- | --------------------------------------------------------------- |
+| Google reCAPTCHA v2  | The "I'm not a robot" checkbox                                  |
+| Google reCAPTCHA v3  | No visible widget. Each submission is scored in the background. |
+| hCaptcha             | A checkbox challenge                                            |
+| Cloudflare Turnstile | A small, usually non-interactive challenge                      |
+| Friendly Captcha     | A proof-of-work puzzle that solves itself in the browser        |
+
+See [How do I add a captcha to a form?](/guides/add-captcha-to-a-form) to set up a provider and its keys.
+
+## Rendered HTML
+
+The HTML depends on the provider. For example, with hCaptcha:
+
+```canvas
+{{ captcha() }}
+```
+
+```html {% filename="HTML Output" %}
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<div class="h-captcha" data-sitekey="..." data-theme="light" data-size="normal" data-tabindex="0"></div>
+```
+
+With reCAPTCHA v3, `captcha()` renders a hidden `g-recaptcha-response` input and a small script. When the visitor submits the form, the script requests a fresh token, fills in the input and then submits. Because the token is fetched at submit time, it never expires while the visitor is filling in the form.
+
+<Callout type="warning">
+If no site key is set under **Settings** > **Forms**, `captcha()` renders an error message in place of the widget.
+</Callout>
+
+## Arguments
+
+You can change the default arguments using named arguments:
+
+```canvas
+{{ captcha(theme = 'dark', size = 'compact') }}
+```
+
+| Argument           | Description                                                                                                      | Type   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- | ------ |
+| `theme`            | The color theme of the widget. Accepts `light` or `dark`. Default: `light`                                        | String |
+| `size`             | The size of the widget. Accepts `normal` or `compact`. Default: `normal`                                          | String |
+| `tabindex`         | The tabindex of the widget. Set it if other elements on your page use tabindex. Default: `0`                      | Number |
+| `callback`         | The name of a JavaScript function to run when the visitor completes the challenge. It receives the token.         | String |
+| `expired_callback` | The name of a JavaScript function to run when the token expires and the visitor needs to verify again.            | String |
+| `error_callback`   | The name of a JavaScript function to run when the widget hits an error, such as a network failure. If you set this, you're responsible for telling the visitor to retry. | String |
+| `action`           | reCAPTCHA v3 only. The action name sent with the token, shown in your reCAPTCHA admin console. Default: `submit`  | String |
+
+Not every provider uses every argument:
+
+- **reCAPTCHA v2**, **hCaptcha** and **Cloudflare Turnstile** accept `theme`, `size`, `tabindex` and the three callbacks.
+- **Friendly Captcha** accepts `theme` only.
+- **reCAPTCHA v3** accepts `action` only. It has no visible widget.
+
+Arguments a provider doesn't support are ignored, so you can leave them in place when you switch providers.
+
+## How submissions are checked
+
+Once a **secret key** is saved under **Settings** > **Forms**, every form submission on the site must pass the captcha check before it is stored or sent:
+
+- The token is verified with the provider. For reCAPTCHA v3, the submission must also meet the **minimum score** set in the dashboard (default `0.5`).
+- A submission that fails is not saved. The visitor is sent back to the form with their input kept.
+- Requests that ask for JSON, such as a form submitted with `fetch`, get a `400` response instead, with the message under `errors.captcha`.
+- If the provider can't be reached, the submission is allowed through. The honeypot and spam detection still run, so a provider outage won't block every form.
+
+Without a secret key, no captcha check is made.
+
+## honeypot_field
+
+The `honeypot_field` function renders hidden fields that catch bots which fill in every input. Use it together with `captcha()`, or on its own:
+
+```canvas
+{{ honeypot_field() }}
+```
+
+The following HTML is rendered:
+
+```html
+<span style="display: none;">
+  <input type="text" name="{{ honeypot.name }}" id="honeyeater">
+  <input type="text" name="{{ honeypot.validFromName }}" value="{{ honeypot.validFromValue }}" id="honeyeater-ttl">
+</span>
+```

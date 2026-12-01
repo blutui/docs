@@ -22,8 +22,7 @@
 
     "---[AtSign]Forms---",
     "create-form",
-    "add-recaptcha-2-to-a-form",
-    "add-recaptcha-3-to-a-form",
+    "add-captcha-to-a-form",
     "send-form-submissions-to-an-email-address",
     "send-form-submissions-to-zapier",
     "add-redirect-to-form",

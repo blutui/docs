@@ -24,6 +24,9 @@ const config: NextConfig = {
     return [
       { source: '/discord', destination: 'https://discord.gg/4H8dZW6Fva', permanent: false },
       { source: '/console/site-settings/managing-domains', destination: '/console/domains', permanent: true },
+      { source: '/canvas/functions/recaptcha', destination: '/canvas/functions/captcha', permanent: true },
+      { source: '/guides/add-recaptcha-2-to-a-form', destination: '/guides/add-captcha-to-a-form', permanent: true },
+      { source: '/guides/add-recaptcha-3-to-a-form', destination: '/guides/add-captcha-to-a-form', permanent: true },
     ]
   },
 }

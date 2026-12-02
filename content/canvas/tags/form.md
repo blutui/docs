@@ -3,7 +3,7 @@ title: 'form'
 description: 'Generates a HTML form tag.'
 ---
 
-The `form` tag generates an HTML form tag, including any required input tags to submit the form. The `form` tag requires a handle to render it's contents, usually found in your dashboard:
+The `form` tag generates an HTML form tag, including any required input tags to submit the form and hidden [honeypot](/canvas/functions/captcha#honeypot_field) fields that catch simple bots. The `form` tag requires a handle to render it's contents, usually found in your dashboard:
 
 ```canvas
 {% form 'handle' %}
@@ -15,6 +15,10 @@ The `form` tag generates an HTML form tag, including any required input tags to 
 <form method="POST" action="/" enctype="multipart/form-data">
   <input type="hidden" name="_form" value="handle" />
   <input type="hidden" name="_token" value="..." autocomplete="off" />
+  <span style="display: none;">
+    <input type="text" name="..." id="honeyeater">
+    <input type="text" name="..." value="..." id="honeyeater-ttl">
+  </span>
   <!-- form content -->
 </form>
 ```
@@ -59,13 +63,12 @@ The `form.fields` variable will give you access to each field for the current fo
 
 ## Spam protection
 
-Add the [`captcha`](/canvas/functions/captcha) function inside the `form` tag to render the widget for the captcha provider set in your site settings. You can also add [`honeypot_field`](/canvas/functions/captcha#honeypot_field) to catch simple bots:
+The `form` tag adds the honeypot fields for you. To also protect the form with a captcha, add the [`captcha`](/canvas/functions/captcha) function inside the `form` tag. It renders the widget for the captcha provider set in your site settings:
 
 ```canvas
 {% form 'contact' %}
   <!-- form content -->
 
-  {{ honeypot_field() }}
   {{ captcha() }}
 
   <button type="submit">Submit</button>
@@ -86,6 +89,10 @@ The `form` tag also provides the ability to define custom HTML attributes for th
 <form method="POST" action="/" enctype="multipart/form-data" id="contact">
   <input type="hidden" name="_form" value="contact" />
   <input type="hidden" name="_token" value="..." autocomplete="off" />
+  <span style="display: none;">
+    <input type="text" name="..." id="honeyeater">
+    <input type="text" name="..." value="..." id="honeyeater-ttl">
+  </span>
   <!-- form content -->
 </form>
 ```
@@ -103,6 +110,10 @@ You can also access the custom HTML attributes inside the `form` block:
 <form method="POST" action="/" enctype="multipart/form-data" id="contact">
   <input type="hidden" name="_form" value="contact" />
   <input type="hidden" name="_token" value="..." autocomplete="off" />
+  <span style="display: none;">
+    <input type="text" name="..." id="honeyeater">
+    <input type="text" name="..." value="..." id="honeyeater-ttl">
+  </span>
   <input type="hidden" name="form_id" value="contact" />
   <!-- form content -->
 </form>

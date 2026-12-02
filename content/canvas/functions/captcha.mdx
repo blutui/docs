@@ -87,13 +87,17 @@ Without a secret key, no captcha check is made.
 
 ## honeypot_field
 
-The `honeypot_field` function renders hidden fields that catch bots which fill in every input. Use it together with `captcha()`, or on its own:
+The `honeypot_field` function renders hidden fields that catch bots which fill in every input.
+
+<Callout>
+The [`form`](/canvas/tags/form) tag already renders these fields, so you don't need `honeypot_field()` inside `{% form %}`. Adding it there only duplicates the hidden inputs. Use it only in a form you write by hand without the `form` tag.
+</Callout>
 
 ```canvas
 {{ honeypot_field() }}
 ```
 
-The following HTML is rendered:
+The following HTML is rendered. The field names are generated for each site:
 
 ```html
 <span style="display: none;">

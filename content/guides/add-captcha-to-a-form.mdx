@@ -1,0 +1,112 @@
+---
+title: How do I add a captcha to a form?
+description: Learn how to protect your forms from spam with reCAPTCHA, hCaptcha, Cloudflare Turnstile or Friendly Captcha.
+---
+
+## Introduction
+
+A captcha stops bots from submitting your forms. Blutui supports several captcha providers, and every one of them works with the same [`{{ captcha() }}`](/canvas/functions/captcha) function. Pick a provider in the dashboard and add one line to your form template. You can switch providers later without touching your code.
+
+## Choosing a provider
+
+| Provider             | Visitor experience                                                        | Get keys from                                                               |
+| -------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Google reCAPTCHA v2  | An "I'm not a robot" checkbox, sometimes followed by an image challenge   | [Google reCAPTCHA admin](https://www.google.com/recaptcha/admin)            |
+| Google reCAPTCHA v3  | Nothing visible. Each submission is scored from 0.0 (bot) to 1.0 (human). | [Google reCAPTCHA admin](https://www.google.com/recaptcha/admin)            |
+| hCaptcha             | A checkbox, sometimes followed by an image challenge                      | [hCaptcha dashboard](https://dashboard.hcaptcha.com/sites)                  |
+| Cloudflare Turnstile | A small widget that usually passes without any interaction                | [Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/turnstile) |
+| Friendly Captcha     | A puzzle the browser solves by itself, with no images to click            | [Friendly Captcha dashboard](https://app.friendlycaptcha.com)               |
+
+If you're not sure which to choose, Cloudflare Turnstile and Friendly Captcha are privacy-friendly and rarely ask visitors to do anything. reCAPTCHA v3 is also invisible, but a visitor who scores below your threshold can't submit and gets no challenge to prove otherwise.
+
+## Get your keys
+
+<Steps>
+<Step>
+### Register your site with the provider
+
+Sign in to your chosen provider's dashboard from the table above and create a new site (called a "widget" in Turnstile and an "application" in Friendly Captcha). For Google reCAPTCHA, choose **v2 Checkbox** or **v3** to match the provider you'll select in Blutui.
+
+</Step>
+
+<Step>
+### Add your domains
+
+Add every domain the form will be used on. Include your staging domain too, so you can test the form before going live.
+
+</Step>
+
+<Step>
+### Copy your keys
+
+The provider gives you two keys:
+
+- A **site key**, which is public and used to render the widget.
+- A **secret key**, which is private and used to verify submissions. Friendly Captcha calls this an **API key**.
+
+Keys only work with the provider that issued them. reCAPTCHA v2 and v3 keys aren't interchangeable either.
+
+</Step>
+</Steps>
+
+## Set up the captcha in Blutui
+
+<Steps>
+<Step>
+### Open your form settings
+
+Head to the Dashboard. Click on **Settings** and go to the **Forms** page.
+
+</Step>
+
+<Step>
+### Choose the provider and paste your keys
+
+Select your **Captcha provider**, then paste the **Site key** and **Secret key** (or **API key** for Friendly Captcha) into their fields.
+
+If you chose reCAPTCHA v3, set a **Minimum score** between `0` and `1`. Submissions scoring below it are rejected. Leave it empty to use the default of `0.5`.
+
+Click **Save changes**.
+
+</Step>
+
+<Step>
+### Add the captcha to your form template
+
+Insert the [`{{ captcha() }}`](/canvas/functions/captcha) function inside your form, just above the submit button:
+
+```canvas
+{% form 'contact' %}
+  {% for field in form.fields %}
+    {{ ui.field(field) }}
+  {% endfor %}
+
+  {{ captcha() }}
+
+  <button type="submit">Submit</button>
+{% endform %}
+```
+
+For reCAPTCHA v3 the same line adds the invisible check, so you don't need any extra JavaScript, form IDs or button attributes.
+
+</Step>
+
+<Step>
+### Test the form
+
+Submit the form on your staging site. Once the secret key is saved, every submission on the site must pass the captcha. A failed submission is not saved, and the visitor is sent back to the form with their input kept.
+
+</Step>
+</Steps>
+
+<Callout>
+Add `{{ captcha() }}` to every form on the site before saving the secret key. Once the secret key is saved, a form without the widget can't send a token, so all of its submissions fail the check. If `{{ captcha() }}` is used without a site key, it renders an error message in place of the widget.
+</Callout>
+
+## Switching providers
+
+To change provider later, create keys with the new provider, then select it under **Settings** > **Forms** and replace both keys. `{{ captcha() }}` picks up the new provider straight away, so your templates don't change.
+
+## Conclusion
+
+Your form is now protected by a captcha. Forms built with the [`form`](/canvas/tags/form) tag also include hidden [honeypot](/canvas/functions/captcha#honeypot_field) fields automatically, which give an extra layer of protection against simple bots.

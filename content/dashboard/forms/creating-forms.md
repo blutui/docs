@@ -34,8 +34,10 @@ The right hand panel has the following four sections:
 | Carbon copy         |
 | Blind copy          |
 
-## reCAPTCHA
+## Captcha
 
-reCAPTCHA is Google's spam protection service that protects your website from fraud and abuse. Implementing reCAPTCHA must be done in the template; your agency can implement this if requested. We recommend this to be used wherever possible.
+A captcha protects your forms from spam and abuse by checking that each submission comes from a person, not a bot. Blutui supports Google reCAPTCHA v2 and v3, hCaptcha, Cloudflare Turnstile and Friendly Captcha. We recommend using one wherever possible.
 
-To edit and update the reCAPTCHA codes, go to the `Settings` then click the `Forms` button which will give you a place to add the `Public Key` and `Secret Key` then hit the Save button to update reCAPTCHA.
+To set it up, go to `Settings` then click the `Forms` button. Choose a `Captcha provider`, add the `Site key` and `Secret key` from that provider's dashboard (Friendly Captcha calls the secret key an `API key`), then hit the Save button. For reCAPTCHA v3 you can also set a `Minimum score`.
+
+The captcha widget must also be added to your form templates with the [`captcha`](/canvas/functions/captcha) function. Your agency can do this if requested. See [How do I add a captcha to a form?](/guides/add-captcha-to-a-form) for a step-by-step guide.
